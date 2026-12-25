@@ -120,7 +120,7 @@ dialog .b{width:100%}
   <div class="acts" id="acts">
     <a class="b main" id="save" download="Bartosz-OSA-Osinski.vcf" href="#">Zapisz kontakt</a>
     <button class="b" id="qr" type="button">Pokaż QR</button>
-    <button class="b" id="pdf" type="button">CV do PDF</button>
+    <a class="b" id="pdf" href="/karta/Bartosz_Osinski_CV.pdf" target="_blank" rel="noopener">CV w PDF</a>
   </div>
   <ul class="links" id="links"></ul>
   <h2>Achievements</h2>
@@ -2470,7 +2470,7 @@ var qrcode = function() {
 const G='https://github.com/', H=G+'HazEOskA/';
 const LINKS=[
  ['org','OsaTechGPT'],
- ['pin','Poland'],
+ ['pin','Zeist, Netherlands'],
  ['link','osatechgpt.dev','https://osatechgpt.dev/'],
  ['ig','osatechgpt','https://www.instagram.com/osatechgpt/'],
  ['in','bartosz-osa-osiński','https://www.linkedin.com/in/bartosz-osa-osi%C5%84ski'],
@@ -2570,7 +2570,6 @@ $('save').href=URL.createObjectURL(new Blob([vcf],{type:'text/vcard;charset=utf-
 $('qr').addEventListener('click',()=>{const q=qrcode(0,'M');q.addData(page);q.make();$('qrimg').src=q.createDataURL(8,32);$('qrurl').textContent=page;$('dlg').showModal()});
 $('close').addEventListener('click',()=>$('dlg').close());
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
-$('pdf').addEventListener('click',()=>print());
 addEventListener('beforeprint',()=>show(ITEMS,''));
 addEventListener('afterprint',draw);
 }
